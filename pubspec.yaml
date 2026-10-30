@@ -1,11 +1,11 @@
 name: kazumi
 description: "A new Flutter project."
 publish_to: "none"
-version: 2.4.1+20402
+version: 2.4.2+20402
 
 environment:
   sdk: ">=3.10.0 <4.0.0"
-  flutter: 3.47.7
+  flutter: 3.47.8
 
 dependencies:
   flutter:
