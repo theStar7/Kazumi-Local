@@ -1,6 +1,6 @@
 # Windows 本地视频
 
-基于 Kazumi **2.4.6**（含正式版后续修复，上游 `3ae13bfba2cc9bcd727807e8115f93e29e75004b`）。Windows x64 便携包通过 [本仓库 Releases](https://github.com/theStar7/Kazumi-Local/releases/latest) 提供，完整解压后运行 `kazumi.exe`，保留同目录的 DLL 和 `data`。自行编译方法见下文。
+基于 Kazumi **2.4.9**（上游 `6905a86011ca14799b31fe3bd0d213635153203b`）。Windows x64 便携包通过 [本仓库 Releases](https://github.com/theStar7/Kazumi-Local/releases/latest) 提供，完整解压后运行 `kazumi.exe`，保留同目录的 DLL 和 `data`。自行编译方法见下文。
 
 ## 使用方法
 
@@ -78,7 +78,7 @@
 
 ## 开发与验证
 
-项目要求 Flutter **3.50.1 或更高版本**。准备 Windows C++ 构建环境和插件所需符号链接权限后，在项目目录执行：
+项目要求 Flutter **3.50.2 或更高版本**。准备 Windows C++ 构建环境和插件所需符号链接权限后，在项目目录执行：
 
 ```powershell
 # Git 依赖包含较长路径，仅在本进程启用 longpaths。

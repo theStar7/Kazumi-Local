@@ -1,11 +1,11 @@
 name: kazumi
 description: "A new Flutter project."
 publish_to: "none"
-version: 2.4.6+20406
+version: 2.4.9+20409
 
 environment:
   sdk: ">=3.10.0 <4.0.0"
-  flutter: ">=3.50.1"
+  flutter: ">=3.50.2"
 
 dependencies:
   flutter:
@@ -23,6 +23,8 @@ dependencies:
   connectivity_plus: ^6.0.5
 
   path_provider: ^2.1.5
+  path_provider_platform_interface: ^2.1.2
+  path_provider_windows: ^2.3.0
   hive_ce: ^2.16.0
   hive_ce_flutter: ^2.3.3
   cached_network_image: ^3.4.1
@@ -88,7 +90,7 @@ dependencies:
   webview_windows:
     git:
       url: https://github.com/Predidit/flutter-webview-windows.git
-      ref: 2b3306d2bfb9f22cbb328743b60e547cf50f0c3c
+      ref: 742668be8b0ff3c6990431d5cd89c4fd521b598c
   desktop_webview_window:
     git:
       url: https://github.com/Predidit/linux_webview_window.git
@@ -96,17 +98,16 @@ dependencies:
   media_kit:
     git:
       url: https://github.com/Predidit/media-kit.git
-      ref: 484639aca5ffc754a65876c22f01dbb070225732
+      ref: 7b5dd6cd72cf7f98def6ad8a71f67f9817b296be
       path: ./media_kit
   media_kit_video:
     git:
       url: https://github.com/Predidit/media-kit.git
-      ref: 484639aca5ffc754a65876c22f01dbb070225732
+      ref: 7b5dd6cd72cf7f98def6ad8a71f67f9817b296be
       path: ./media_kit_video
   macos_secure_bookmarks: ^0.2.1
 
 dev_dependencies:
-  path_provider_platform_interface: ^2.1.2
   plugin_platform_interface: ^2.1.8
   flutter_test:
     sdk: flutter
