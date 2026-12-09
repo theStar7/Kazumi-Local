@@ -1,10 +1,10 @@
-# ech_http 0.2.3 local build patch
+# ech_http 0.2.4 local build patch
 
-Source: https://pub.dev/packages/ech_http/versions/0.2.3
+Source: https://pub.dev/packages/ech_http/versions/0.2.4
 
 Upstream repository: https://github.com/ech-research/ech_http
 
-Original pub.dev archive SHA-256: `7b179bbb0cba2f517d5f8fc526e6bb98d96530e6d7a75f7057fce74652967643`.
+Original pub.dev archive SHA-256: `5f6cb0e9bbad24ed2b2a62ac5db40307b1f603464d6ee35d0a4a59a5f6494d63`.
 
 This directory preserves the published runtime sources (`lib`, `hook`, `src`),
 package metadata, and license notices. Upstream examples, documentation, tools,

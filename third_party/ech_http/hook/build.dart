@@ -346,10 +346,13 @@ Future<_Tools> _toolchain(
         // iOS defaults to app bundles, which breaks their install declarations.
         '-DCMAKE_MACOSX_BUNDLE=OFF',
         '-DCMAKE_OSX_SYSROOT=$sdk',
+        // The replacement, deploymentVersion, needs code_assets 2.2.
+        // ignore: deprecated_member_use
         '-DCMAKE_OSX_DEPLOYMENT_TARGET=${math.max(13, code.iOS.targetVersion)}.0',
       ]);
     } else {
       final minimum = code.targetArchitecture == Architecture.arm64 ? 11 : 10;
+      // ignore: deprecated_member_use
       final version = math.max(minimum, code.macOS.targetVersion);
       arguments.add(
         '-DCMAKE_OSX_DEPLOYMENT_TARGET=${version <= 10 ? '10.15' : '$version.0'}',

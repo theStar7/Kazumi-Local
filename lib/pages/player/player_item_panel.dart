@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:canvas_danmaku/models/danmaku_content_item.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -289,7 +290,12 @@ class _PlayerItemPanelState extends State<PlayerItemPanel> {
               onSubmitted: (msg) {
                 unawaited(_submitDanmakuText(msg));
               },
-              onTapOutside: (_) {
+              onTapOutside: (event) {
+                // Only a primary press dismisses the composer and resumes.
+                if ((event.buttons & kPrimaryButton) == 0) {
+                  ContextMenuController.removeAny();
+                  return;
+                }
                 textFieldFocus.unfocus();
                 widget.keyboardFocus.requestFocus();
               },
@@ -935,11 +941,21 @@ class _PlayerItemPanelState extends State<PlayerItemPanel> {
                   if (!videoPageController.isLocalFileMode)
                     KazumiMenuItem(
                       onPressed: () {
+                        // Renderers fetch the URL themselves: they cannot reach
+                        // a file on this device or send the rule's Referer.
+                        if (playerController.isLocalPlayback) {
+                          KazumiDialog.showToast(message: '暂不支持离线视频');
+                          return;
+                        }
+                        if (playerController.referer.isNotEmpty) {
+                          KazumiDialog.showToast(message: '暂不支持该规则');
+                          return;
+                        }
                         final needRestart = playerController.playback.playing;
                         playerController.pause();
                         RemotePlay()
                             .castVideo(playerController.videoUrl,
-                                videoPageController.currentPlugin.referer)
+                                title: playerController.mediaTitle)
                             .whenComplete(() {
                           if (mounted && needRestart) {
                             playerController.play();

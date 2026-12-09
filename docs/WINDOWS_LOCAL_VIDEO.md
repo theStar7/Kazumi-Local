@@ -1,6 +1,6 @@
 # Windows 本地视频
 
-基于 Kazumi **2.4.2**（上游 `87543b51fa0341299a235c47cf5c0c4bfef29818`）。Windows x64 便携包通过 [本仓库 Releases](https://github.com/theStar7/Kazumi-Local/releases/latest) 提供，完整解压后运行 `kazumi.exe`，保留同目录的 DLL 和 `data`。自行编译方法见下文。
+基于 Kazumi **2.4.6**（含正式版后续修复，上游 `3ae13bfba2cc9bcd727807e8115f93e29e75004b`）。Windows x64 便携包通过 [本仓库 Releases](https://github.com/theStar7/Kazumi-Local/releases/latest) 提供，完整解压后运行 `kazumi.exe`，保留同目录的 DLL 和 `data`。自行编译方法见下文。
 
 ## 使用方法
 
@@ -78,7 +78,7 @@
 
 ## 开发与验证
 
-项目要求 Flutter **3.47.8**。准备 Windows C++ 构建环境和插件所需符号链接权限后，在项目目录执行：
+项目要求 Flutter **3.50.1 或更高版本**。准备 Windows C++ 构建环境和插件所需符号链接权限后，在项目目录执行：
 
 ```powershell
 # Git 依赖包含较长路径，仅在本进程启用 longpaths。
@@ -94,7 +94,7 @@ flutter build windows --debug --no-pub --dart-define-from-file=config/dart_defin
 
 需要 Release 构建时，将最后一条改为 `flutter build windows --release --no-pub --dart-define-from-file=config/dart_defines.local.json`，或使用上面的构建脚本。成功后程序位于 `build/windows/x64/runner/Release/kazumi.exe`，运行时保留同目录的 DLL 和 `data`。
 
-本源码包含 `third_party/ech_http`：它是固定版本 0.2.3 的本地构建补丁，用于修复 MSVC 编译内置 CA 证书时的 `C2026`（单个字符串过长）。只修改证书嵌入方式，证书内容和 TLS 校验不变，详细来源和差异见该目录的 `LOCAL_PATCH.md`。不要单独删除该目录或修改 Pub 全局缓存。
+本源码包含 `third_party/ech_http`：它是固定版本 0.2.4 的本地构建补丁，用于修复 MSVC 编译内置 CA 证书时的 `C2026`（单个字符串过长）。只修改证书嵌入方式，证书内容和 TLS 校验不变，详细来源和差异见该目录的 `LOCAL_PATCH.md`。不要单独删除该目录或修改 Pub 全局缓存。
 
 如果提示 `Building with plugins requires symlink support`，在 PowerShell 执行 `Start-Process 'ms-settings:developers'`，在设置中开启开发者模式后重试。
 

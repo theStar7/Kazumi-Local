@@ -15,7 +15,7 @@
 <p>使用 Flutter 开发的基于自定义规则的番剧采集与在线观看程序。使用最多五行基于 <code>Xpath</code> 语法的选择器构建自己的规则。支持规则导入与规则分享。支持基于 <code>Anime4K</code> 的实时超分辨率。绝赞开发中 (～￣▽￣)～</p>
 </div>
 
-本仓库基于 **Kazumi 2.4.2** 扩展 Windows 本地视频库，支持本地导入、文件夹整理、封面卡片、顺序连播、弹幕关联和内嵌 / 外挂字幕。新增功能目前仅在 Windows 提供，详见下方 [Windows 本地视频库](#windows-本地视频库)。
+本仓库基于 **Kazumi 2.4.6**（含上游主分支后续修复）扩展 Windows 本地视频库，支持本地导入、文件夹整理、封面卡片、顺序连播、弹幕关联和内嵌 / 外挂字幕。新增功能目前仅在 Windows 提供，详见下方 [Windows 本地视频库](#windows-本地视频库)。
 
 ## 支持平台
 
@@ -195,7 +195,7 @@ A: 本项目编译需要良好的网络环境, 除了由 Google 托管的 Flutte
 
 ### Windows 本地视频版构建
 
-使用 Flutter **3.47.8**，并准备 Windows C++ 构建环境及插件所需的符号链接权限。完整的依赖准备、构建命令和常见问题见 [开发与验证](docs/WINDOWS_LOCAL_VIDEO.md#开发与验证)。
+使用 Flutter **3.50.1 或更高版本**，并准备 Windows C++ 构建环境及插件所需的符号链接权限。完整的依赖准备、构建命令和常见问题见 [开发与验证](docs/WINDOWS_LOCAL_VIDEO.md#开发与验证)。
 
 弹幕功能需要使用自己的弹弹play AppID 和 AppSecret，配置方法见 [弹幕 API 凭据](docs/WINDOWS_LOCAL_VIDEO.md#弹幕-api-凭据自行编译必需)。在项目根目录执行：
 
